@@ -22,8 +22,18 @@ const eventSchema = new mongoose.Schema(
       required: [true, 'La fecha es obligatoria'],
       validate: {
         validator(value) {
-          // No permitir fechas pasadas al crear/editar la actividad.
-          return value >= new Date(new Date().toDateString());
+          const today = new Date();
+          const todayUTC = new Date(Date.UTC(
+            today.getUTCFullYear(),
+            today.getUTCMonth(),
+            today.getUTCDate()
+          ));
+          const valueUTC = new Date(Date.UTC(
+            value.getUTCFullYear(),
+            value.getUTCMonth(),
+            value.getUTCDate()
+          ));
+          return valueUTC >= todayUTC;
         },
         message: 'No se permiten fechas pasadas',
       },
